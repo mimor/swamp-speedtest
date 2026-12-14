@@ -1,0 +1,28 @@
+manifestVersion: 1
+name: "@mimor/speedtest"
+version: "2026.12.14.1"
+license: MIT
+repository: https://github.com/mimor/swamp-speedtest
+description: |
+  Measures the download and upload speed of a host's internet line against
+  Cloudflare's speed endpoints (speed.cloudflare.com) with curl. The vantage,
+  the host a measurement runs from, is the local host (the machine on which
+  swamp executes the method) or any host reachable with ssh. Every run is
+  stored as swamp data.
+
+behaviors:
+  - speedtest.ts
+
+additionalFiles:
+  - README.md
+  - LICENSE
+
+platforms:
+  - linux-x86_64
+  - linux-aarch64
+
+labels:
+  - speedtest
+  - network
+  - cloudflare
+  - curl

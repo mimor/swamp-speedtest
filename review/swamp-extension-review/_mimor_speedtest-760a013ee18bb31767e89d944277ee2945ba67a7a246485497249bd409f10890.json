@@ -1,0 +1,82 @@
+{
+  "extension": "@mimor/speedtest",
+  "version": "2026.12.14.1",
+  "reviewedAt": "2026-12-14T09:55:00Z",
+  "dimensions": [
+    {
+      "id": "credentials-secrets",
+      "verdict": "na",
+      "note": "No credential is taken, stored or logged; ssh authenticates from the user's own configuration and agent under BatchMode."
+    },
+    {
+      "id": "logging-quality",
+      "verdict": "pass",
+      "note": "One info line closes a successful run and nothing sensitive is logged. By design there is no entry line and the line is preformatted rather than built from placeholders (braces escaped in speedtest.ts)."
+    },
+    {
+      "id": "error-handling",
+      "verdict": "pass",
+      "note": "Every failure has one fixed line with the direction, the HTTP status or curl exit code, and Retry-After on a 429 (measurement.ts). Deliberate departure: the record is written first and the method then throws its error text, so a failed run is still a measurement."
+    },
+    {
+      "id": "testing-completeness",
+      "verdict": "pass",
+      "note": "109 tests in three layers, none on the network: pure functions, measure end to end with createModelTestContext and an injected spawner, and the spawning helper under a Deno.Command stub. Every fixed error text and both failure orders are covered."
+    },
+    {
+      "id": "idempotency-resilience",
+      "verdict": "pass",
+      "note": "A run creates nothing outside swamp data and adds one version per run; there are no retries. An interrupted run leaves no record and no remote state. Every process has a kill timer at its time limit plus 15 s."
+    },
+    {
+      "id": "api-contracts",
+      "verdict": "pass",
+      "note": "curl -w lines are parsed field by field and an unreadable line fails the direction (scripts.ts readSamples). Requests stay within Cloudflare's 99,999,999 byte limit. A 429 fails the direction at once and is never retried. The endpoints are undocumented and used without Cloudflare's agreement, as the README states first."
+    },
+    {
+      "id": "resource-management",
+      "verdict": "pass",
+      "note": "The kill timer and pipe timer are cleared and both pipe readers cancelled on every path (spawn.ts). No temporary file is written. A curl orphaned by a killed sh ends by its own --max-time."
+    },
+    {
+      "id": "published-surface-hygiene",
+      "verdict": "pass",
+      "note": "README, fixtures and docs/proving.md name hosts by role or with invented names (here, nas, admin@nas.example.net); a search of the tracked files found no private address or internal hostname."
+    },
+    {
+      "id": "schema-strictness",
+      "verdict": "pass",
+      "note": "All three schemas are plain z.object without passthrough; out-of-range arguments and a destination starting with '-' are refused before anything runs."
+    },
+    {
+      "id": "lifetime-gc",
+      "verdict": "pass",
+      "note": "The measurement spec has lifetime infinite and garbageCollection 365d; each write passes measurementHistory as its retention."
+    },
+    {
+      "id": "crud-completeness",
+      "verdict": "na",
+      "note": "Not a lifecycle behavior: one method, measure, that records an observation."
+    },
+    {
+      "id": "preflight-checks",
+      "verdict": "na",
+      "note": "measure changes nothing on the vantage. The check for curl runs inside the method so that its failure is recorded as a measurement."
+    },
+    {
+      "id": "instance-names",
+      "verdict": "pass",
+      "note": "One spec and one write per run; the name is the destination reduced to [A-Za-z0-9._-] (measurement.ts instanceName)."
+    },
+    {
+      "id": "data-access",
+      "verdict": "na",
+      "note": "No method reads stored data."
+    },
+    {
+      "id": "version-upgrades",
+      "verdict": "na",
+      "note": "First published version."
+    }
+  ]
+}
