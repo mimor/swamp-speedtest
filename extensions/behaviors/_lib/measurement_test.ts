@@ -91,7 +91,7 @@ Deno.test("the instance name replaces every run of other characters with one das
 });
 
 Deno.test("speed is whole bits per second over the transfer time alone", () => {
-  // Kanban #71: 99,999,999 bytes, first byte at 0.127859 s, done at 1.064621 s.
+  // Measured: 99,999,999 bytes, first byte at 0.127859 s, done at 1.064621 s.
   assertEquals(transferFigures(99_999_999, 1.064621 - 0.127859), {
     bitsPerSecond: 854_005_598,
     durationMs: 937,
@@ -650,7 +650,7 @@ Deno.test("the upload sends the upload byte cap", async () => {
 });
 
 Deno.test("an upload cut by the time budget is a success", async () => {
-  // Kanban #72: a 50 MB upload cut at 3 s reported 14,090,240 bytes.
+  // A 50 MB upload cut at 3 s reported 14,090,240 bytes.
   const { spawn } = fakeSpawner(
     [ok(PREFLIGHT_OK), ok(DOWNLOAD_OK)],
     ok(
@@ -836,7 +836,7 @@ Deno.test("a download Cloudflare refuses or throttles has its fixed text", async
 Deno.test("an upload Cloudflare refuses or throttles has its fixed text", async () => {
   const cases: Array<[string, string]> = [
     [
-      // Kanban #71: a body that is too large is refused after 64 kB.
+      // A body that is too large is refused after 64 kB.
       "ul\t0\t413\t65536\t0.030000\t0.070000\t\t\n",
       "upload: HTTP 413 (body too large)",
     ],

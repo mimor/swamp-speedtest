@@ -15,7 +15,7 @@ export const PREFLIGHT_OK = "curl=/usr/bin/curl\nhostname=here\n";
 export const DOWNLOAD_OK =
   "dl\t0\t200\t99999999\t0.127859\t1.064621\tBRU\t\t\n";
 
-/** Kanban #72: a buffered 10 MB upload took 2.17 s. */
+/** A buffered 10 MB upload took 2.17 s. */
 export const UPLOAD_OK = "ul\t0\t200\t10000000\t0.031802\t2.201802\t\t\n";
 
 /** A script that ran to its end and printed `stdout`. */
